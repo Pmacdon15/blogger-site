@@ -1,103 +1,98 @@
-import Image from "next/image";
+import Link from 'next/link'
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="flex flex-col  items-center justify-items-center min-h-screen p-8 pb-20 gap-8 font-[family-name:var(--font-geist-sans)]">
+      <h1 className="text-4xl border w-3/6  p-8">{process.env.NEXT_PUBLIC_SITE_OWNER}'s Blog Post</h1>
+      <HomePagePosts posts={blogPostsRecent} typeOfPosts='Recent' />
+      <HomePagePosts posts={blogPostsFavorites} typeOfPosts='Favorite' />
     </div>
   );
 }
+
+function HomePagePosts({ posts, typeOfPosts }: { posts: any, typeOfPosts: string }) {
+  return (
+    <div className="flex flex-col  w-3/6 border p-8">
+      <h1 className=' border p-4 rounded-sm w-3/6 text-2xl'>{typeOfPosts} Blog Posts</h1>
+      <ul className='flex flex-col p-8 gap-4 '>
+        {posts.map((post: any) =>
+          <li key={post.id}>
+            <Link
+              className=''
+              href={`/posts/${post.id}`}>
+              {post.title}
+            </Link>
+          </li>
+        )}
+      </ul>
+    </div>
+  )
+}
+
+
+
+const blogPostsRecent = [
+  {
+    id: 1,
+    title: "Why TypeScript is Amazing",
+    content: [
+      "TypeScript has revolutionized the way we write JavaScript by adding static typing and modern language features. The intelligent autocomplete and error detection have saved me countless hours of debugging time. The interfaces and type systems make large-scale applications much more maintainable.",
+      "One of the best features of TypeScript is its seamless integration with modern development tools and frameworks. The compiler catches potential errors before they reach production, making our applications more reliable. Plus, the type inference system is incredibly smart and reduces the need for explicit type annotations.",
+      "The TypeScript ecosystem continues to grow with excellent community support and documentation. The ability to use decorators and advanced type features makes object-oriented programming a breeze. Additionally, the constant updates and improvements from the TypeScript team keep making the language better."
+    ],
+    date: "2024-01-01"
+  },
+  {
+    id: 2,
+    title: "Vercel's Game-Changing Development Platform",
+    content: [
+      "Vercel has transformed the way we deploy and manage web applications with its intuitive platform and incredible performance. Their edge network ensures lightning-fast content delivery to users worldwide. The seamless integration with Git makes deployments effortless and reliable.",
+      "The development experience on Vercel is unmatched with features like preview deployments and instant rollbacks. Their serverless functions make backend development simple and scalable. The analytics and monitoring tools provide valuable insights into application performance.",
+      "Vercel's commitment to the developer community is evident in their open-source contributions and excellent documentation. Their support for popular frameworks like Next.js has created an amazing developer ecosystem. The platform continues to innovate with features like image optimization and edge functions."
+    ],
+    date: "2024-01-02"
+  },
+  {
+    id: 3,
+    title: "The Power of React Hooks",
+    content: [
+      "React Hooks have simplified state management and lifecycle methods in functional components. They provide a more intuitive way to handle component logic and side effects.",
+      "useState and useEffect are fundamental hooks that every React developer should master. They make it easy to maintain component state and handle side effects efficiently.",
+      "Custom hooks allow for excellent code reuse and abstraction of complex logic. They've become an essential tool in modern React development."
+    ],
+    date: "2024-01-03"
+  },
+  {
+    id: 4,
+    title: "Next.js 14: A New Era",
+    content: [
+      "Next.js 14 brings revolutionary features like Server Components and improved routing. These changes make building performant web applications easier than ever.",
+      "The new App Router provides a more intuitive way to handle routing and layouts. It's a game-changer for complex applications.",
+      "Server Actions and improved caching mechanisms show how Next.js continues to push web development forward."
+    ],
+    date: "2024-01-04"
+  }
+];
+
+const blogPostsFavorites = [
+  {
+    id: 5,
+    title: "Understanding Web Performance",
+    content: [
+      "Web performance is crucial for user experience and SEO. Understanding key metrics and optimization techniques is essential for modern web development.",
+      "Tools like Lighthouse and Web Vitals help measure and improve performance. They provide valuable insights into areas that need optimization.",
+      "Performance optimization is an ongoing process that requires constant monitoring and updates."
+    ],
+    date: "2023-12-15"
+  },
+  {
+    id: 6,
+    title: "The Art of Clean Code",
+    content: [
+      "Writing clean, maintainable code is a crucial skill for any developer. It makes collaboration easier and reduces technical debt.",
+      "Following principles like DRY and SOLID helps create more robust and scalable applications.",
+      "Regular code reviews and refactoring sessions help maintain code quality over time."
+    ],
+    date: "2023-12-20"
+  }
+];
